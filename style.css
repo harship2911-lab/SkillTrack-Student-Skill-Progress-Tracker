@@ -1,0 +1,45 @@
+:root{--bg:#f2f5fa;--panel:#fff;--ink:#1d2540;--mute:#5d6683;--line:#dde3ef;--brand:#2a3f9d;--ok:#168a6e;--warn:#c47a10;--bad:#c23a4b;--track:#e4e9f4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12172b;--panel:#1b2240;--ink:#e8ecf9;--mute:#9aa4c7;--line:#2c3558;--brand:#8ea2ff;--ok:#44c9a5;--warn:#f0b04a;--bad:#ff7a8a;--track:#2a3356}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12172b;--panel:#1b2240;--ink:#e8ecf9;--mute:#9aa4c7;--line:#2c3558;--brand:#8ea2ff;--ok:#44c9a5;--warn:#f0b04a;--bad:#ff7a8a;--track:#2a3356}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .5rem;line-height:1.15}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.05rem}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.5rem .9rem;cursor:pointer;font-weight:600}
+:root[data-theme="dark"] button,:root:not([data-theme="light"]) button{color:#12172b}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+button.del{background:transparent;color:var(--bad);padding:.2rem .5rem}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;min-width:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#login{max-width:420px;margin:8vh auto;padding:1.5rem}
+#login form,.row{display:flex;gap:.6rem;flex-wrap:wrap}
+#login label{display:block;width:100%}
+#login input,#login select{width:100%;margin-top:.25rem}
+#app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:1.2rem 1rem;display:flex;flex-direction:column;gap:.25rem}
+nav a{padding:.5rem .7rem;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a.on{background:var(--brand);color:#fff}
+:root[data-theme="dark"] nav a.on{color:#12172b}
+main{padding:1.5rem;min-width:0;max-width:980px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1rem 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.stat b{display:block;font:700 1.9rem "Bricolage Grotesque",sans-serif}
+.stat span{color:var(--mute);font-size:.9rem}
+.bar{height:10px;background:var(--track);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.bar.ok i{background:var(--ok)}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
+.item{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.7rem 0;border-top:1px solid var(--line);align-items:center}
+.item:first-child{border-top:0}
+.item .bar{grid-column:1/-1}
+.tag{font-size:.8rem;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+.over{color:var(--bad);font-weight:600}.done{text-decoration:line-through;color:var(--mute)}
+.opt{display:block;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);margin:.3rem 0}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--panel))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--panel))}
+.toast{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:8px}
+.reader{display:grid;grid-template-columns:230px 1fr;gap:1rem;align-items:start}pre{background:var(--track);padding:.8rem;border-radius:8px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace}button:disabled{opacity:.5;cursor:default}.reader p{max-width:70ch}@media(max-width:720px){.reader{grid-template-columns:1fr}#app{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
